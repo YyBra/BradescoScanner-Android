@@ -1,0 +1,55 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bradesco Scanner</title>
+<style>
+:root{color-scheme:dark;--bg:#08070b;--card:#151019;--border:#482432;--red:#ff355c;--muted:#b4a0ab}
+*{box-sizing:border-box}body{margin:0;font:14px system-ui,Arial;background:radial-gradient(circle at 90% -10%,#69233a65,transparent 42%),var(--bg);color:#f6e9ef}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 5%;border-bottom:1px solid var(--border)}
+h1{font-size:18px;margin:3px 0}h2{font-size:26px;margin:6px 0 10px}h3{font-size:15px;margin:0 0 12px}p{line-height:1.6;color:var(--muted)}
+small,.sub{font-size:11px;color:var(--muted)}.brand{display:flex;gap:12px;align-items:center}.brand small,.eyebrow{letter-spacing:2px;color:#ff9db4;font-weight:800}
+main{max-width:1000px;margin:auto;padding:18px 4% 70px}.hero{border:1px solid #663345;background:linear-gradient(120deg,#34121f,#100d14);border-radius:18px;padding:24px;margin-bottom:15px}
+.hero strong{color:var(--red)}.hero .top{display:flex;justify-content:space-between;align-items:center;gap:15px}.eyes{display:flex;gap:8px}
+.eye{display:inline-block;width:50px;height:50px;border-radius:50%;border:4px solid #4b0d1e;background:radial-gradient(circle,#16060e 0 15%,#dc2148 18% 30%,#4b0719 35% 40%,#f73a63 42% 68%,#5b1025 72%);position:relative;box-shadow:0 0 20px #e6205070}
+.eye:after{content:'•••';letter-spacing:2px;color:#23010b;position:absolute;left:5px;top:12px;animation:spin 4s linear infinite;font-weight:900}
+.eye.small{width:39px;height:39px}.eye.small:after{top:7px;left:2px}@keyframes spin{to{transform:rotate(360deg)}}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat,.panel{border:1px solid var(--border);background:var(--card);border-radius:14px;padding:17px}
+.stat label{font-size:10px;color:#c5a1b0;font-weight:800}.stat b{display:block;font-size:27px;margin-top:7px}
+section{margin-top:18px}button{cursor:pointer;border:1px solid #8e3046;background:#a52343;color:white;border-radius:10px;padding:12px 14px;font-size:12px;font-weight:800}
+button.alt{background:#241720;border-color:#613547}button:disabled{opacity:.45}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #38222d}
+.line:last-child{border:0}.line div{flex:1}.line strong{display:block;font-size:13px}.badge{border:1px solid #87354c;border-radius:99px;color:#ffb4c8;padding:6px 10px;font-size:10px;white-space:nowrap}
+.tabs{display:flex;gap:7px;overflow-x:auto;margin:10px 0}.tabs button{white-space:nowrap;background:#291923;border-color:#513142}.tabs button.sel{background:#a52242}
+.data{border-bottom:1px solid #38232e;padding:10px 0;word-break:break-word}.data:last-child{border:0}.data strong{display:block;font-size:12px}.data small{display:block;margin-top:4px}.warning{border-left:3px solid #f0bc66;padding:12px;background:#29201e;margin-top:12px;color:#eec7a9;font-size:12px}
+input[type=checkbox]{accent-color:var(--red);width:17px;height:17px}.consent{display:flex;gap:10px;align-items:flex-start;line-height:1.5;margin-bottom:14px;color:#dac2cb}
+#busy{display:none;color:#ff9ab0;font-weight:800;margin:10px 0}#tabsBody{max-height:480px;overflow-y:auto}
+@media(max-width:620px){.grid{grid-template-columns:repeat(2,1fr)}.hero h2{font-size:23px}.hero .top{display:block}.eyes{justify-content:flex-start;margin:12px 0}.eye{width:43px;height:43px}.stat{padding:13px}}
+</style></head><body>
+<header><div class="brand"><span class="eye small"></span><div><small>BRADESCO SECURITY</small><h1>SCANNER <span style="color:#ff355c">FINAL EDITION</span></h1></div></div><span class="badge" id="state">OFFLINE</span></header>
+<main><div class="hero"><div class="top"><div><span class="eyebrow">AUDITORIA VOLUNTÁRIA • 24 HORAS</span><h2>REVISÃO <strong>TRANSPARENTE</strong></h2><p>O Android fornece somente os eventos ainda disponíveis. Os relatórios permanecem no aparelho até você escolher exportar.</p></div><div class="eyes"><span class="eye"></span><span class="eye"></span><span class="eye"></span></div></div></div>
+<div class="grid"><div class="stat"><label>EVENTOS DOS APPS</label><b id="events">—</b></div><div class="stat"><label>EVENTOS ANALISADOS</label><b id="system">—</b></div><div class="stat"><label>ARQUIVOS RELEVANTES</label><b id="files">—</b></div><div class="stat"><label>AUSENTES ENTRE SCANS</label><b id="missing">—</b></div></div>
+<section class="panel"><h3>PERMISSÕES E DIAGNÓSTICO</h3><div class="line"><div><strong>Acesso ao uso</strong><small id="pUsage">Verificando…</small></div><button class="alt" onclick="Native.grantUsage()">CONFIGURAR</button></div><div class="line"><div><strong>Pasta opcional</strong><small id="pFolder">Nenhuma pasta selecionada</small></div><button class="alt" onclick="Native.chooseFolder()">ESCOLHER</button></div><div class="line"><div><strong>Envio automático</strong><small>Desativado: somente exportação pelo dono do aparelho</small></div><span class="badge">DESLIGADO</span></div></section>
+<section class="panel"><h3>EXECUTAR AUDITORIA</h3><label class="consent"><input type="checkbox" id="agree"><span>Autorizo a leitura dos eventos visíveis dos quatro aplicativos e dos metadados na pasta escolhida. Entendo que posso revisar e decidir se vou compartilhar o JSON.</span></label><div class="actions"><button onclick="scan()" id="scan">◉ ANALISAR ÚLTIMAS 24H</button><button class="alt" onclick="Native.export()">EXPORTAR JSON</button></div><div id="busy">ANALISANDO... MANTENHA O APLICATIVO ABERTO.</div><div class="warning">Ausência de registros, pasta Delta/crash antiga ou App Usage desinstalado não comprovam bypass. Dados privados de outros apps não são acessíveis.</div></section>
+<section class="panel"><h3>RELATÓRIO LOCAL <small id="created"></small></h3><div class="tabs" id="tabs"></div><div id="tabsBody"><p>Faça uma auditoria para ver os dados.</p></div></section>
+<p class="sub" style="text-align:center">BRADESCO SCANNER • SEM ROOT • SEM WEBHOOK • EXPORTAÇÃO CONSENTIDA</p></main>
+<script>
+'use strict';const $=id=>document.getElementById(id);let r=null,tab='Resumo';
+const categories=['Resumo','Aplicativos','Eventos','Arquivos','Mudanças','Limites'];
+function updateState(){try{let s=JSON.parse(Native.status());$('pUsage').textContent=s.usage?'Permissão concedida':'Sem permissão de uso';$('pFolder').textContent=s.folder?'Pasta autorizada':'Nenhuma pasta escolhida';$('state').textContent=s.busy?'ANALISANDO':'LOCAL'}catch(e){}}
+function busy(v){$('busy').style.display=v?'block':'none';$('scan').disabled=v;updateState()}
+function error(msg){alert('Erro: '+msg)}
+function scan(){if(!$('agree').checked){alert('Marque a autorização antes de executar.');return;}Native.scan()}
+function showReport(s){try{r=JSON.parse(s);$('events').textContent=r.summary?.targetUsageEvents??0;$('system').textContent=r.summary?.systemEventsExamined??0;$('files').textContent=r.summary?.relevantFiles??0;$('missing').textContent=r.summary?.missingSinceLastScan??0;$('created').textContent=new Date(r.createdAtEpochMs).toLocaleString('pt-BR');render()}catch(e){error('Relatório inválido')}}
+function item(root,title,description,tag){let div=document.createElement('div');div.className='data';let h=document.createElement('strong');h.textContent=title;div.append(h);if(description){let p=document.createElement('small');p.textContent=description;div.append(p)}if(tag){let p=document.createElement('small');p.style.color='#ffb9ca';p.textContent=tag;div.append(p)}root.append(div)}
+function time(ms){return ms?new Date(ms).toLocaleString('pt-BR'):'indisponível'}
+function render(){if(!r)return;let tabs=$('tabs');tabs.replaceChildren();for(let name of categories){let b=document.createElement('button');b.textContent=name;b.className=name===tab?'sel':'';b.onclick=()=>{tab=name;render()};tabs.append(b)}
+let root=$('tabsBody');root.replaceChildren();let d=r.usageDiagnostics||{},f=r.folderStatus||{};
+if(tab==='Resumo'){item(root,'Histórico de uso',d.state||'Indisponível',r.usageAccessGranted?'PERMITIDO':'LIMITADO');item(root,'Período',time(r.fromEpochMs)+' — '+time(r.createdAtEpochMs),'24H');item(root,'Pasta',f.state||'Não escolhida',f.comparisonState||'');item(root,'Registros limitados?',d.truncated?'Consulta incompleta':'Sem limite atingido','COBERTURA NÃO GARANTIDA')}
+if(tab==='Aplicativos')for(let x of (r.apps||[]))item(root,x.name,x.package,x.installedInVisibleProfile?'VISÍVEL':'NÃO VISÍVEL NO PERFIL');
+if(tab==='Eventos')for(let x of (r.usageEvents||[]))item(root,x.package,time(x.timeEpochMs),x.eventType);
+if(tab==='Arquivos')for(let x of (r.relevantFileMetadata||[]))item(root,x.path,'Última alteração: '+time(x.modifiedEpochMs)+' • '+x.sizeBytes+' bytes',x.directory?'PASTA':'ARQUIVO');
+if(tab==='Mudanças')for(let x of (r.inventoryChanges||[]))item(root,x.path,'Comparação com auditoria anterior',x.category);
+if(tab==='Limites')for(let x of (r.interpretations||[]))item(root,'IMPORTANTE',x,'NÃO É PROVA ISOLADA');
+if(!root.childNodes.length)item(root,'Nada encontrado nesta categoria','Isso não equivale a ausência comprovada de atividade.','SEM REGISTROS');
+}
+window.showReport=showReport;window.busy=busy;window.error=error;window.updateState=updateState;
+updateState();try{let old=Native.report();if(old)showReport(old)}catch(e){}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateState()});
+</script></body></html>

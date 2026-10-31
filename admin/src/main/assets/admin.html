@@ -1,0 +1,50 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bradesco Admin</title>
+<style>
+:root{color-scheme:dark;--red:#ff355d;--panel:#151016;--border:#492333;--muted:#b9a2ae}
+*{box-sizing:border-box}body{font:14px system-ui,Arial;margin:0;background:radial-gradient(circle at 70% -20%,#71253c77,transparent 40%),#08070b;color:#f9edf1}
+button{border:1px solid #93334d;background:#ad2447;color:white;border-radius:10px;padding:12px 15px;font-weight:800;cursor:pointer}
+button.alt{background:#21141d;border-color:#513242}input{border:1px solid #684057;background:#1d1119;color:white;border-radius:10px;padding:12px;width:100%;outline:none;font:inherit}
+#lock{min-height:100vh;display:flex;justify-content:center;align-items:center;padding:22px}.box{background:linear-gradient(#24121e,#130f16);border:1px solid #643043;border-radius:22px;padding:34px;width:100%;max-width:400px;text-align:center;box-shadow:0 30px 90px #0008}
+.eyes{display:flex;gap:10px;justify-content:center;padding:10px 0 20px}.eye{width:62px;height:62px;border-radius:50%;background:radial-gradient(circle,#1a0710 0 18%,#df244e 20% 34%,#500f27 36% 43%,#f13e63 45% 68%,#460a19 71%);border:4px solid #691530;position:relative;box-shadow:0 0 22px #f0255577}
+.eye:after{content:'•••';font-weight:900;position:absolute;top:17px;left:5px;color:#23010a;animation:spin 3s linear infinite}
+.eye:nth-child(2):after{animation-duration:5s;animation-direction:reverse}@keyframes spin{to{transform:rotate(360deg)}}
+.eyebrow{letter-spacing:2px;color:#ff9ab7;font-size:10px;font-weight:800}h1{font-size:26px;margin:8px 0}h2{font-size:22px;margin:0}.muted{color:var(--muted);font-size:12px;line-height:1.6}
+.box input{font-size:23px;letter-spacing:8px;text-align:center;margin:17px 0 10px}.box button{width:100%}
+#error{color:#ff9eaa;font-size:12px;min-height:15px}
+#dashboard{display:none}.header{padding:16px 5%;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.header h1{font-size:16px}.header .actions{display:flex;gap:7px;flex-wrap:wrap}
+main{max-width:1240px;margin:auto;padding:22px 4% 65px}.hero{border:1px solid #6b3445;background:linear-gradient(115deg,#331422,#130c16);padding:25px;border-radius:18px;margin-bottom:15px}
+.hero p{max-width:670px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat,.panel{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:17px}.stat small{font-size:10px;color:var(--muted)}.stat b{display:block;font-size:30px;margin-top:6px}
+.layout{display:grid;grid-template-columns:300px 1fr;gap:13px;margin-top:18px}.panel h3{margin:0 0 13px;font-size:15px}.entry{padding:13px 5px;border-bottom:1px solid #3b2630;cursor:pointer;word-break:break-word}.entry:hover{background:#301c28}.entry strong{display:block;font-size:12px}.entry small{display:block;color:var(--muted);margin-top:5px}
+.tabs{display:flex;gap:7px;overflow-x:auto;margin:12px 0}.tabs button{background:#291824;border-color:#533142;white-space:nowrap}.tabs button.active{background:#ad2447}
+.data{padding:12px 2px;border-bottom:1px solid #39232e;word-break:break-word}.data strong{font-size:12px;display:block}.data small{color:var(--muted);display:block;margin-top:5px;font-size:11px}
+.badge{font-size:10px;color:#ffc0ce;border:1px solid #7d3446;border-radius:20px;padding:5px 8px;white-space:nowrap}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.header{flex-wrap:wrap}.hero{padding:19px}}
+</style></head><body>
+<section id="lock"><div class="box"><div class="eyes"><span class="eye"></span><span class="eye"></span><span class="eye"></span></div><div class="eyebrow">BRADESCO SECURITY • ADMIN ACCESS</div><h1>FINAL <span style="color:#ff355d">EDITION</span></h1><p class="muted">Relatórios locais importados voluntariamente.</p><input type="password" id="pin" maxlength="4" inputmode="numeric" placeholder="••••"><button onclick="unlock()">DESBLOQUEAR PAINEL</button><p id="error"></p><p class="muted">PIN é bloqueio visual, não criptografia. Não compartilhe relatórios sem permissão.</p></div></section>
+<section id="dashboard"><header class="header"><h1>BRADESCO <span style="color:#ff355d">ADMIN</span> <small style="color:#b8a4ac">FINAL EDITION</small></h1><div class="actions"><button onclick="Native.importReport()">+ IMPORTAR JSON</button><button class="alt" onclick="lockPanel()">BLOQUEAR</button></div></header>
+<main><div class="hero"><div class="eyebrow">PAINEL LOCAL • AUDITORIA CONSENTIDA</div><h2>ANÁLISE DE <span style="color:#ff3e64">RELATÓRIOS</span></h2><p class="muted">Veja as informações que o participante escolheu exportar. Eventos ausentes não comprovam limpeza de logs ou bypass; pastas antigas não provam irregularidades.</p></div>
+<div class="grid"><div class="stat"><small>RELATÓRIOS</small><b id="count">0</b></div><div class="stat"><small>EVENTOS DE APPS</small><b id="events">—</b></div><div class="stat"><small>ITENS RELEVANTES</small><b id="files">—</b></div><div class="stat"><small>AUSENTES ENTRE SCANS</small><b id="missing">—</b></div></div>
+<div class="layout"><div class="panel"><h3>ARQUIVOS IMPORTADOS</h3><div id="reports" class="muted">Importe um arquivo JSON exportado pelo Scanner.</div></div><div class="panel"><h3 id="title">DETALHES DO RELATÓRIO</h3><input placeholder="Pesquisar eventos, arquivos e resultados…" id="query" oninput="render()"><div class="tabs" id="tabs"></div><div id="details" class="muted" style="max-height:65vh;overflow:auto">Selecione um relatório para visualizar.</div></div></div></main></section>
+<script>
+'use strict';const $=id=>document.getElementById(id);let unlocked=false,current=null,tab='Resumo';
+const tabs=['Resumo','Aplicativos','Eventos','Arquivos','Mudanças','Limites'];
+function unlock(){if(!window.Native)return;let ok=Native.unlock($('pin').value);$('pin').value='';if(ok){unlocked=true;$('lock').style.display='none';$('dashboard').style.display='block';$('error').textContent='';reload()}else $('error').textContent='PIN inválido ou bloqueado temporariamente.'}
+function lockPanel(){if(window.Native)Native.lock();unlocked=false;current=null;$('lock').style.display='flex';$('dashboard').style.display='none';$('pin').value='';}
+function reload(){if(!unlocked)return;let a=[];try{a=JSON.parse(Native.list())}catch(e){}$('count').textContent=a.length;let root=$('reports');root.replaceChildren();if(!a.length)root.textContent='Sem relatórios importados.';for(let f of a){let d=document.createElement('div');d.className='entry';let name=document.createElement('strong');name.textContent=f.device||'Android';let date=document.createElement('small');date.textContent=new Date(f.date).toLocaleString('pt-BR')+' • '+(f.events||0)+' eventos';d.append(name,date);d.onclick=()=>openReport(f.id);root.append(d)}}
+function openReport(id){try{current=JSON.parse(Native.open(id));$('title').textContent=(current.device?.model||'Android')+' · '+new Date(current.createdAtEpochMs).toLocaleString('pt-BR');render();}catch(e){current=null}}
+function item(root,title,sub,flag){let q=$('query').value.toLowerCase();if(q&&!(title+' '+sub+' '+flag).toLowerCase().includes(q))return;let el=document.createElement('div');el.className='data';let a=document.createElement('strong');a.textContent=title;el.append(a);let b=document.createElement('small');b.textContent=sub||'';el.append(b);if(flag){let c=document.createElement('small');c.style.color='#ffafc1';c.textContent=flag;el.append(c)}root.append(el)}
+function fmt(ms){return ms?new Date(ms).toLocaleString('pt-BR'):'Indisponível'}
+function render(){if(!current)return;let r=current,summary=r.summary||{};$('events').textContent=summary.targetUsageEvents??0;$('files').textContent=summary.relevantFiles??0;$('missing').textContent=summary.missingSinceLastScan??0;let h=$('tabs');h.replaceChildren();for(let t of tabs){let b=document.createElement('button');b.textContent=t;b.className=t===tab?'active':'';b.onclick=()=>{tab=t;render()};h.append(b)}
+let root=$('details');root.replaceChildren();let diag=r.usageDiagnostics||{},folder=r.folderStatus||{};
+if(tab==='Resumo'){item(root,'Período analisado',fmt(r.fromEpochMs)+' — '+fmt(r.createdAtEpochMs),'24H');item(root,'Consulta de uso',diag.state||'Indisponível',r.usageAccessGranted?'PERMITIDO':'RESTRITO');item(root,'Eventos totais verificados',''+(diag.totalSystemEventsExamined??0),diag.truncated?'PARCIAL':'SEM GARANTIA DE COBERTURA');item(root,'Pasta selecionada',folder.state||'Não selecionada',folder.comparisonState||'');}
+if(tab==='Aplicativos')for(let x of (r.apps||[]))item(root,x.name,x.package,x.installedInVisibleProfile?'VISÍVEL':'NÃO VISÍVEL NO PERFIL');
+if(tab==='Eventos')for(let x of (r.usageEvents||[]))item(root,x.package,fmt(x.timeEpochMs),x.eventType);
+if(tab==='Arquivos')for(let x of (r.relevantFileMetadata||[]))item(root,x.path,'Alterado: '+fmt(x.modifiedEpochMs)+' | '+x.sizeBytes+' bytes',x.directory?'PASTA':'ARQUIVO');
+if(tab==='Mudanças')for(let x of (r.inventoryChanges||[]))item(root,x.path,'Comparação com auditoria anterior',x.category);
+if(tab==='Limites')for(let x of (r.interpretations||[]))item(root,'IMPORTANTE',x,'NÃO É PROVA ISOLADA');
+if(!root.childNodes.length)item(root,'Sem registros nesta categoria','A falta de registro não permite concluir que um aplicativo nunca foi usado.','SEM DADOS');
+}
+window.reload=reload;window.lockPanel=lockPanel;
+$('pin').addEventListener('keyup',e=>{if(e.key==='Enter')unlock()});
+</script></body></html>
