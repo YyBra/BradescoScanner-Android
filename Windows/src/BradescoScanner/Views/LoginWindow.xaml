@@ -1,0 +1,67 @@
+<Window x:Class="BradescoScanner.Views.LoginWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Bradesco Scanner • Login" Height="530" Width="530"
+ WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+ ResizeMode="NoResize" WindowStartupLocation="CenterScreen" KeyDown="Window_KeyDown">
+ <Window.Resources>
+  <Storyboard x:Key="EyeSpin" RepeatBehavior="Forever">
+   <DoubleAnimation Storyboard.TargetName="EyeRotor"
+    Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)"
+    From="0" To="360" Duration="0:0:7" RepeatBehavior="Forever"/>
+  </Storyboard>
+ </Window.Resources>
+ <Border Margin="12" Background="#111115" BorderBrush="#65202E"
+  BorderThickness="1" CornerRadius="20">
+  <Border.Effect><DropShadowEffect Color="Black" BlurRadius="28" ShadowDepth="10" Opacity=".66"/></Border.Effect>
+  <Grid Margin="35">
+   <Grid.RowDefinitions>
+    <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+    <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/>
+   </Grid.RowDefinitions>
+   <DockPanel>
+    <Button DockPanel.Dock="Right" Width="34" Height="30" Content="✕" Click="Close_Click"
+      Background="#291015" BorderBrush="#62232A"/>
+    <TextBlock Text="●  BRADESCO SCANNER" Foreground="#F3F4F6" FontWeight="Bold"
+      FontSize="18" Margin="0,5,0,0"/>
+   </DockPanel>
+   <StackPanel Grid.Row="1" HorizontalAlignment="Center" Margin="0,30,0,12">
+    <Grid x:Name="EyeRotor" Width="95" Height="95" RenderTransformOrigin=".5,.5">
+     <Grid.RenderTransform><RotateTransform Angle="0"/></Grid.RenderTransform>
+     <Ellipse Fill="#250610" Stroke="#FF2E43" StrokeThickness="4"/>
+     <Ellipse Width="69" Height="69" Fill="#CE1F38" Stroke="#820D22" StrokeThickness="4"/>
+     <Ellipse Width="30" Height="30" Fill="#120309" Stroke="#FF6072" StrokeThickness="3"/>
+     <Ellipse Width="12" Height="12" Fill="#F3F4F6"/>
+     <Ellipse Width="13" Height="13" Fill="#120309" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="21,23,0,0"/>
+     <Ellipse Width="13" Height="13" Fill="#120309" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,21,17,0"/>
+     <Ellipse Width="13" Height="13" Fill="#120309" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,12"/>
+    </Grid>
+    <TextBlock Text="FINAL EDITION • PC FORENSICS" Foreground="#9A9BA4"
+     FontSize="12" TextAlignment="Center" Margin="0,19,0,0"/>
+   </StackPanel>
+   <StackPanel Grid.Row="2" Margin="0,13,0,0">
+    <TextBlock Text="ACESSO À AUDITORIA" Foreground="#FF4D6A" FontWeight="Bold" FontSize="12"/>
+    <PasswordBox x:Name="PasswordField" Background="#0D0E12" BorderBrush="#572331"
+     BorderThickness="1" Foreground="White" Height="48" FontSize="21"
+     Margin="0,9,0,0" Padding="12,8" HorizontalContentAlignment="Center">
+      <PasswordBox.RenderTransform><TranslateTransform x:Name="PasswordShift" X="0"/></PasswordBox.RenderTransform>
+    </PasswordBox>
+    <TextBlock x:Name="ErrorText" Foreground="#FF4D6A" MinHeight="30"
+      TextWrapping="Wrap" Margin="0,9,0,0"/>
+   </StackPanel>
+   <CheckBox x:Name="ConsentBox" Grid.Row="3" Foreground="#E7D8DE"
+    FontSize="12" TextWrapping="Wrap" Margin="0,6,0,14">
+    <TextBlock TextWrapping="Wrap" Width="370">Tenho autorização para realizar uma auditoria local neste computador e entendo que indícios não equivalem a culpa.</TextBlock>
+   </CheckBox>
+   <Button x:Name="LoginButton" Grid.Row="4" Content="ACESSAR AUDITORIA"
+    Height="45" Background="#B32239" BorderBrush="#DA4056" Click="Login_Click"/>
+   <TextBlock Grid.Row="5" Text="LOCAL / OFFLINE • Nenhum envio automático • Acesso administrativo pelo Windows"
+    FontSize="10" Foreground="#7E7E87" TextAlignment="Center" Margin="0,28,0,0" TextWrapping="Wrap"/>
+  </Grid>
+ </Border>
+ <Window.Triggers>
+  <EventTrigger RoutedEvent="FrameworkElement.Loaded">
+   <BeginStoryboard Storyboard="{StaticResource EyeSpin}"/>
+  </EventTrigger>
+ </Window.Triggers>
+</Window>

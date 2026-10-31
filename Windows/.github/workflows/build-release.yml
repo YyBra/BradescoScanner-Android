@@ -1,0 +1,31 @@
+name: Build Windows WPF Release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  win-x64:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Publish portable EXE
+        run: dotnet publish src/BradescoScanner/BradescoScanner.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
+      - name: Verify output
+        shell: pwsh
+        run: |
+          if (!(Test-Path 'publish/BradescoScanner.exe')) { throw 'Falha ao gerar EXE.' }
+          Get-FileHash 'publish/BradescoScanner.exe' -Algorithm SHA256 | ForEach-Object {
+            "$($_.Hash.ToLower())  BradescoScanner.exe" | Set-Content 'publish/SHA256SUMS.txt'
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BradescoScanner-Windows-FinalEdition
+          path: |
+            publish/BradescoScanner.exe
+            publish/SHA256SUMS.txt
+          retention-days: 90

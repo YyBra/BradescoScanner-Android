@@ -1,0 +1,38 @@
+name: Build BradescoScanner Windows EXE
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'Windows/**'
+      - '.github/workflows/build-windows.yml'
+permissions:
+  contents: read
+jobs:
+  publish-windows:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Restore project
+        run: dotnet restore Windows/src/BradescoScanner/BradescoScanner.csproj
+      - name: Publish portable single-file EXE
+        run: dotnet publish Windows/src/BradescoScanner/BradescoScanner.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:PublishReadyToRun=false -o Windows/publish
+      - name: Check binary and generate hash
+        shell: pwsh
+        run: |
+          if (!(Test-Path 'Windows/publish/BradescoScanner.exe')) { throw 'EXE nao foi produzido.' }
+          Get-FileHash 'Windows/publish/BradescoScanner.exe' -Algorithm SHA256 | ForEach-Object {
+            "$($_.Hash.ToLower())  BradescoScanner.exe" | Set-Content 'Windows/publish/SHA256SUMS.txt'
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BradescoScanner-Windows-FinalEdition
+          path: |
+            Windows/publish/BradescoScanner.exe
+            Windows/publish/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 90
