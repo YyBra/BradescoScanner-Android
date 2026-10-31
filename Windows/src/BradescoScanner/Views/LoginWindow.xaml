@@ -50,7 +50,7 @@
       TextWrapping="Wrap" Margin="0,9,0,0"/>
    </StackPanel>
    <CheckBox x:Name="ConsentBox" Grid.Row="3" Foreground="#E7D8DE"
-    FontSize="12" TextWrapping="Wrap" Margin="0,6,0,14">
+    FontSize="12" Margin="0,6,0,14">
     <TextBlock TextWrapping="Wrap" Width="370">Tenho autorização para realizar uma auditoria local neste computador e entendo que indícios não equivalem a culpa.</TextBlock>
    </CheckBox>
    <Button x:Name="LoginButton" Grid.Row="4" Content="ACESSAR AUDITORIA"
